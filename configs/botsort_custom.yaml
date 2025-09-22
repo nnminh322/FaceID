@@ -1,0 +1,14 @@
+tracker_type: botsort
+track_high_thresh: 0.34
+track_low_thresh: 0.03
+match_thresh: 0.60
+new_track_thresh: 0.90
+track_buffer: 180
+fuse_score: True
+gmc_method: sparseOptFlow     # bù nền để IoU ổn định
+
+with_reid: False
+model: auto
+reid_weights: osnet_x0_5_msmt17.pt
+appearance_thresh: 0.28
+proximity_thresh: 0.5

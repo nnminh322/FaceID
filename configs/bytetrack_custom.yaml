@@ -1,0 +1,8 @@
+# bytetrack_custom.yaml
+track_high_thresh: 0.34
+track_low_thresh: 0.03
+match_thresh: 0.60
+new_track_thresh: 0.90
+track_buffer: 180
+min_box_area: 5         # Có thể hạ xuống vì người ở xa sẽ rất nhỏ
+mot20: False

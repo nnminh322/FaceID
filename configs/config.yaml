@@ -1,0 +1,91 @@
+#configs/config.yaml
+
+
+# YOLO MODEL & RUNTIME
+yolo_model_path: "./models/yolov8m.pt"
+img_size: 960
+device: "cpu"
+
+# DETECTION (YOLO) + TRACKING (Ultralytics/BOT-SORT)
+yolo_confidence_threshold: 0.15        # hạ thấp để đỡ miss người bị che nhẹ
+yolo_iou_threshold: 0.45               # NMS IoU
+
+tracker_backend: "ultralytics"         # "ultralytics" | "boxmot_bytetrack"
+yolo_tracker_cfg: "configs/botsort_custom.yaml"
+
+# (chỉ dùng nếu backend = boxmot_bytetrack; giữ cho đủ)
+track_thresh: 0.5
+match_thresh: 0.3
+track_buffer: 30
+fps: 60
+
+# FACE (InsightFace + DB)
+arcface_model: "buffalo_s"
+insightface_root: "./models/insightface"
+
+face_db_path: "./models/face_embeddings.faiss"
+face_labels_path: "./models/face_embeddings.labels.txt"
+face_recognition_threshold: 0.4        # ngưỡng cosine để gán tên
+
+frames_before_recognize: 10            # gọi face-recog sau N frame/ID
+recognition_interval: 50               # nếu có nơi dùng chu kỳ nhận diện lại
+
+# VIDEO I/O
+# video_source: "rtsp://admin:abc12345@10.4.203.226:80/Streaming/Channels/102"
+video_source: "data/inputs/test.mp4"
+output_video_path: "data/outputs/test.mp4"
+video_backend: "msmf"                  # Windows backend cho VideoWriter/Cap
+
+# POSE (điểm bàn chân)
+# pose_backend: "mediapipe"            
+pose_backend: "yolopose"               # YOLOv8-Pose
+pose_show_skeleton: false
+yolo_pose_model_path: "yolov8m-pose.pt"
+
+# ZONES (vùng cấm/đếm)
+forbidden_zones:
+  - name: "vungcam"
+    mode: "forbidden"                  # cảnh báo xâm nhập
+    polygon: [[667, 337], [75, 609], [288, 1056], [1188, 703], [667, 337]]
+    count_once_per_track: true
+    color: [0, 0, 255]                 # BGR (đỏ)
+
+  - name: "demnguoi"
+    mode: "count"                      # đếm số người trong vùng
+    polygon: [[904, 214], [694, 321], [1056, 598], [1203, 445], [904, 214]]
+    allowed_classes: []                # để trống = áp cho tất cả
+    count_once_per_track: true
+    color: [0, 255, 255]               # BGR (vàng)
+
+# UI / VIZ
+ui_font_path: "fonts/Roboto-Regular.ttf" # font Unicode (tiếng Việt)
+ui_font_size: 22
+ui_line_spacing: 28
+
+viz_show_track_id_yellow: true         # hiện ID (vàng)
+viz_show_feet_point: true              # chấm vị trí xét (bàn chân)
+viz_show_feet_coords: true             # in (x,y) cạnh chấm
+viz_feet_color: [0, 255, 255]          # BGR: vàng
+viz_feet_radius: 4
+viz_feet_thickness: 2
+
+# STABILIZE (tùy chọn, dùng khi cần)
+stabilize_use_occlusion_hardener: true
+oh_min_confirm_frames: 4
+oh_freeze_window: 8
+oh_iou_relink: 0.30
+oh_center_px: 70
+oh_foot_px: 55
+oh_max_lost_keep: 45
+oh_lk_pts: 24
+
+stabilize_use_id_shield: false
+is_min_confirm_frames: 3
+is_iou_relink: 0.30
+is_foot_dist_px: 55
+is_max_lost_keep: 45
+
+
+
+
+
