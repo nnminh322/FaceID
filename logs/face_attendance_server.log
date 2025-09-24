@@ -1,0 +1,18 @@
+2025-09-23 14:32:54,640 - faiss.loader - INFO - Loading faiss with AVX2 support.
+2025-09-23 14:32:55,034 - faiss.loader - INFO - Successfully loaded faiss with AVX2 support.
+2025-09-23 14:32:55,067 - pyngrok.ngrok - INFO - Opening tunnel named: http-8000-0bbfc269-7e6a-4395-bb50-a8fec6c55646
+2025-09-23 14:32:55,104 - pyngrok.process.ngrok - INFO - t=2025-09-23T14:32:55+0700 lvl=info msg="no configuration paths supplied"
+2025-09-23 14:32:55,105 - pyngrok.process.ngrok - INFO - t=2025-09-23T14:32:55+0700 lvl=info msg="using configuration at default config path" path=C:\\Users\\minh.nhat\\AppData\\Local/ngrok/ngrok.yml
+2025-09-23 14:32:55,105 - pyngrok.process.ngrok - INFO - t=2025-09-23T14:32:55+0700 lvl=info msg="open config file" path=C:\\Users\\minh.nhat\\AppData\\Local\\ngrok\\ngrok.yml err=nil
+2025-09-23 14:32:55,133 - pyngrok.process.ngrok - INFO - t=2025-09-23T14:32:55+0700 lvl=info msg="starting web service" obj=web addr=127.0.0.1:4040 allow_hosts=[]
+2025-09-23 14:32:55,923 - pyngrok.process.ngrok - INFO - t=2025-09-23T14:32:55+0700 lvl=info msg="update available" obj=updater
+2025-09-23 14:32:56,065 - pyngrok.process.ngrok - ERROR - t=2025-09-23T14:32:56+0700 lvl=eror msg="failed to reconnect session" obj=tunnels.session err="authentication failed: The authtoken you specified does not look like a proper ngrok authtoken.\nYour authtoken: NGROK_TOKEN\nInstructions to install your authtoken are on your ngrok dashboard:\nhttps://dashboard.ngrok.com/get-started/your-authtoken\r\n\r\nERR_NGROK_105\r\n"
+2025-09-23 14:32:56,068 - pyngrok.process.ngrok - ERROR - t=2025-09-23T14:32:56+0700 lvl=eror msg="session closing" obj=tunnels.session err="authentication failed: The authtoken you specified does not look like a proper ngrok authtoken.\nYour authtoken: NGROK_TOKEN\nInstructions to install your authtoken are on your ngrok dashboard:\nhttps://dashboard.ngrok.com/get-started/your-authtoken\r\n\r\nERR_NGROK_105\r\n"
+2025-09-23 14:32:56,070 - pyngrok.process.ngrok - INFO - t=2025-09-23T14:32:56+0700 lvl=info msg="received stop request" obj=app stopReq="{err:{Remote:true Inner:{Inner:0xc0006182c0}} restart:false}"
+2025-09-23 14:32:56,071 - pyngrok.process.ngrok - ERROR - t=2025-09-23T14:32:56+0700 lvl=eror msg="terminating with error" obj=app err="authentication failed: The authtoken you specified does not look like a proper ngrok authtoken.\nYour authtoken: NGROK_TOKEN\nInstructions to install your authtoken are on your ngrok dashboard:\nhttps://dashboard.ngrok.com/get-started/your-authtoken\r\n\r\nERR_NGROK_105\r\n"
+2025-09-23 14:32:56,071 - pyngrok.process.ngrok - CRITICAL - t=2025-09-23T14:32:56+0700 lvl=crit msg="command failed" err="authentication failed: The authtoken you specified does not look like a proper ngrok authtoken.\nYour authtoken: NGROK_TOKEN\nInstructions to install your authtoken are on your ngrok dashboard:\nhttps://dashboard.ngrok.com/get-started/your-authtoken\r\n\r\nERR_NGROK_105\r\n"
+2025-09-23 14:32:56,073 - pyngrok.process.ngrok - INFO - t=2025-09-23T14:32:56+0700 lvl=info msg="no more state changes" obj=tunnels.session
+2025-09-23 14:38:53,169 - faiss.loader - INFO - Loading faiss with AVX2 support.
+2025-09-23 14:38:53,380 - faiss.loader - INFO - Successfully loaded faiss with AVX2 support.
+2025-09-23 14:38:53,400 - FaceAttendanceServer - INFO - Server running locally at http://0.0.0.0:8000
+2025-09-23 14:38:55,867 - FaceAttendanceServer - INFO - Face database not found. Creating a new one.

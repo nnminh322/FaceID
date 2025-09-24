@@ -55,11 +55,9 @@ def main():
     with open("configs/config.yaml", "r", encoding="utf-8") as f:
         config = yaml.safe_load(f)
 
-    # 2) Init detector/tracker + face recognizer
     tracker = PersonTracker(config)
     recognizer = FaceRecognizer(config)
 
-    # 3) Pose (MediaPipe hoặc YOLO-Pose tuỳ config)
     pose_backend = str(config.get("pose_backend", "mediapipe")).lower()
     pose_show = bool(config.get("pose_show_skeleton", False))
     yolo_pose_path = config.get("yolo_pose_model_path", "yolov8n-pose.pt")
@@ -69,36 +67,30 @@ def main():
         yolo_pose_model_path=yolo_pose_path
     )
 
-    # 4) Unicode drawer (Pillow) cho tiếng Việt
     ui_font_path = config.get("ui_font_path", "fonts/Roboto-Regular.ttf")
     drawer = UnicodeDrawer(ui_font_path, size=int(config.get("ui_font_size", 22)))
 
-    # 5) Face DB nếu cần
     known_faces_dir = "data/known_faces"
     if (not os.path.exists(config["face_db_path"])) and os.path.exists(known_faces_dir):
         recognizer.create_database(known_faces_dir)
 
-    # 6) Video source
     src = _parse_video_source(config.get("video_source", 0))
     cap = cv2.VideoCapture(src)
     if not cap.isOpened():
         print(f"Error: Could not open video source '{src}'")
         return
 
-    # 7) Zones + monitor
     zones = _load_zones_from_config(config)
     monitor = ZoneMonitor(zones=zones, class_names={0: "person"})
 
-    # 8) Face-ID state (dùng ID từ tracker)
-    tracked_identities = {}   # tid -> (name, conf)
-    last_recog_frame = {}     # tid -> last frame index
-    last_logged_name = {}     # tid -> last name đã log
-    face_log: List[str] = []  # các dòng "Tên - 10h52p28s"
+    tracked_identities = {}   
+    last_recog_frame = {}     
+    last_logged_name = {}     
+    face_log: List[str] = []  
     max_face_log = int(config.get("face_log_max_lines", 8))
     recog_every_n = int(config.get("recognize_every_n", config.get("frames_before_recognize", 5)))
     frames = 0
 
-    # 9) Viz flags
     show_id = bool(config.get("viz_show_track_id_yellow", False))
     show_fp = bool(config.get("viz_show_feet_point", False))
     show_xy = bool(config.get("viz_show_feet_coords", False))
@@ -106,7 +98,6 @@ def main():
     fp_r = int(config.get("viz_feet_radius", 4))
     fp_th = int(config.get("viz_feet_thickness", 2))
 
-    # 10) Video writer
     output_path = config.get("output_video_path", "")
     writer = None
 
@@ -117,7 +108,6 @@ def main():
                 break
             frames += 1
 
-            # a) Track người (YOLO tracker → dùng tid gốc)
             tracked_boxes = tracker.track(frame)  # [[x1,y1,x2,y2,tid], ...]
             current_tracked_ids = set()
 
