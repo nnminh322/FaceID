@@ -1,40 +1,62 @@
-video_source: "./data/inputs/video_vacancy.mp4"  # hoặc 0, hoặc "video.mp4"
+video_source: "./data/inputs/video_vacancy.mp4"   # hoặc 0
 show_window: true
 window_name: "Vacancy Monitor"
+
 output:
   enable: true
-  path: "./data/outputs/out.mp4"
-  fourcc: "mp4v"      # "XVID" nếu .avi
-  fps: 0              # 0 = lấy từ nguồn; nếu không sẵn, dùng 25
-  size: [1280, 720]   # bỏ đi để giữ nguyên
+  path: "./data/outputs/out3.mp4"
+  fourcc: "mp4v"
+  fps: 0
+  size: [1280, 720]   # bỏ nếu muốn giữ nguyên
 
-# ZONES
+# VÙNG
 zones:
+
   - name: counter_1
     polygon: [[26, 145],[24, 496],[208, 502],[206, 149],[26, 145]]
     ignored_classes: []
 
-use_head_point: true
-head_ratio: 0.12
+  - name: counter_2
+    polygon: [[597, 253],[595, 408],[769, 421],[773, 259],[597, 253]]
+    ignored_classes: []
 
-# FPS dùng để tính thời gian video:
-# 0 = auto (lấy từ file). Với RTSP/webcam hãy set số cụ thể (vd 25).
-video_time_fps: 0
+  - name: counter_3
+    polygon: [[839, 261],[844, 431],[975, 435],[975, 270],[839, 261]]
+    ignored_classes: []
 
-# YOLOv8 + tracking (Ultralytics)
-yolo_model_path: "./models/yolov8m.pt"
-# img_size: [1280, 720]
+  - name: counter_4
+    polygon: [[1032, 292],[1029, 427],[1139, 441],[1136, 310],[1032, 292]]
+    ignored_classes: []
+
+  - name: counter_5
+    polygon: [[1176, 320],[1176, 442],[1276, 441],[1276, 327],[1176, 320]]
+    ignored_classes: []
+
+# LOGIC CHỌN ĐIỂM
+use_head_point: true                # true = YOLO-Pose head point, false = YOLO bbox center
+head_point_min_conf: 0.30           # ngưỡng kpts
+
+# MODEL
+yolo_box_model_path: "./models/yolov8m.pt"
+yolo_pose_model_path: "./models/yolov8n-pose.pt"
+
+# YOLO chung
 device: "cpu"
-yolo_confidence_threshold: 0.15
+yolo_confidence_threshold: 0.25
 yolo_iou_threshold: 0.45
+img_size: 960                       # chỉ SỐ
+person_class_id: 0
+
+# Tracking
 tracker_backend: "ultralytics"
 yolo_tracker_cfg: "configs/botsort_custom.yaml"
 
-# giữ chỗ tương thích
-track_thresh: 0.5
-match_thresh: 0.3
-track_buffer: 30
+# Khác
+present_min_frames: 1
+video_time_fps: 0
 fps: 25
 
-person_class_id: 0          # chỉ tính người
-present_min_frames: 2  
+
+
+
+
